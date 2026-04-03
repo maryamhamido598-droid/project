@@ -1,0 +1,14 @@
+model Payment {
+  paymentId       String    @id @map("payment_id") @default(uuid()) @db.Uuid
+  orderId         String    @map("order_id")
+  method          String
+  status          String
+  transactionDate DateTime  @default(now()) @map("transaction_date")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  order Order @relation(fields: [orderId], references: [orderId])
+
+  @@map("Payments")
+}

@@ -1,0 +1,17 @@
+model Users {
+  userId    String   @id @default(uuid()) @map("user_id") @db.Uuid
+  fName     String   @db.VarChar(25)
+  lName     String   @db.VarChar(25)
+  email     String   @unique
+  password  String
+  address   String
+  DOB       DateTime
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  deletedAt DateTime @default(now()) @map("deleted_at")
+  reviews   Review[]
+  carts     Cart[]
+  orders    Orders[]
+
+  @@map("Users")
+}
