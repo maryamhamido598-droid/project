@@ -1,5 +1,5 @@
 model Cart {
-  cartId    String    @id @map("cart_id") @default(uuid()) @db.Uuid
+  cartId    String    @id @default(uuid()) @map("cart_id") @db.Uuid
   userId    String    @map("user_id")
   productId String    @map("product_id")
   quantity  Int
@@ -7,8 +7,8 @@ model Cart {
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
 
-  user    User    @relation(fields: [userId], references: [userId])
-  product Product @relation(fields: [productId], references: [productId])
+  user    User     @relation(fields: [userId], references: [userId])
+  product Products @relation(fields: [productId], references: [productId])
 
   @@map("Cart")
 }

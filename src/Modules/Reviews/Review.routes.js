@@ -1,5 +1,5 @@
 import  Router  from "express";
-import { reviewController } from "./reviews.controller.js";
+import { reviewController } from "./review.controller.js";
 
 const reviewRoutes = Router();
 

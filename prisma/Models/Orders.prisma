@@ -1,5 +1,5 @@
 model Orders {
-  ordersId  String    @id @map("order_id") @default(uuid()) @db.Uuid
+  ordersId  String    @id @default(uuid()) @map("order_id") @db.Uuid
   userId    String    @map("user_id")
   orderDate DateTime  @default(now()) @map("order_date")
   status    String
@@ -8,7 +8,9 @@ model Orders {
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
 
-  user Users @relation(fields: [userId], references: [userId])
+  user       User        @relation(fields: [userId], references: [userId])
+  orderItems OrderItem[]
+  payments   Payment[]
 
   @@map("Orders")
 }
